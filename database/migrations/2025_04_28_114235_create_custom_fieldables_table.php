@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+         if (!Schema::hasTable('custom_fieldables')) {
         Schema::create('custom_fieldables', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('custom_field_id');
@@ -26,6 +27,7 @@ return new class extends Migration
 
             $table->index(['custom_fieldable_id', 'custom_fieldable_type']);
         });
+         }
     }
 
     /**
